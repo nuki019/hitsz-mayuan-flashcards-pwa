@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hitsz-mayuan-pwa-v6';
+const CACHE_NAME = 'hitsz-mayuan-pwa-v7';
 const ASSETS = [
   './',
   './index.html',
