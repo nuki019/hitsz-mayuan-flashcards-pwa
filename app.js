@@ -21,7 +21,7 @@
     { id: 'template', name: '技巧模板', desc: '考情、答题公式与避坑清单 · 必先看', wide: false },
     { id: 'subjective', name: '核心主观', desc: '1–5章全覆盖（含23–25秋真题）· 默认书写工作台', wide: false },
     { id: 'analysis', name: '辨析防坑', desc: '8分/题 · 1–5章先判对错再选核心理由', wide: false },
-    { id: 'objective', name: '客观刷题（单选 / 多选）', desc: '511题（哈深真题/题集 + 肖1000全量 + 模拟卷）· 答对自动过', wide: true },
+    { id: 'objective', name: '客观刷题（单选 / 多选）', desc: '534题（哈深真题/题集 + 肖1000全量 + 模拟卷）· 答对自动过', wide: true },
   ];
 
   let state = loadJSON(STORAGE_KEY, {
@@ -159,7 +159,9 @@
       if (mode !== 'smart' && c.deck !== mode) return false;
       if (currentChapter !== 'all' && c.chapter !== currentChapter) return false;
       if (mode === 'objective' && currentSource !== 'all') {
-        if (currentSource === 'hitsz') {
+        if (currentSource === 'past') {
+          if (!/(2023秋|2024秋|2025秋)/.test(c.source)) return false;
+        } else if (currentSource === 'hitsz') {
           if (!/(哈深|HITSZ)/i.test(c.source)) return false;
         } else if (currentSource === 'mock') {
           if (!c.source.startsWith('26秋哈工大模拟卷')) return false;
